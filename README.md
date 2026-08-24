@@ -13,6 +13,9 @@ policy — it is enforced by the kernel, and you can verify it in thirty seconds
 reading `app/src/main/AndroidManifest.xml`.
 
 ---
+## Download It Directly
+
+## [⬇ Download the APK](https://github.com/beworkall/sealbox/releases/latest)
 
 ## Build it
 
