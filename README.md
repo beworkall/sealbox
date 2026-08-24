@@ -17,48 +17,6 @@ reading `app/src/main/AndroidManifest.xml`.
 
 ## [⬇ Download the APK](https://github.com/beworkall/sealbox/releases/latest)
 
-## Build it
-
-**In Android Studio (easiest)**
-
-1. Open the project folder. Studio downloads the Gradle wrapper and SDK bits on first sync.
-2. Run, or `Build → Build Bundle(s) / APK(s) → Build APK(s)`.
-3. APK lands in `app/build/outputs/apk/debug/`.
-
-**From the command line**
-
-```bash
-# once, to create the wrapper (Android Studio does this for you)
-gradle wrapper --gradle-version 8.11.1
-
-./gradlew assembleDebug        # Linux / macOS
-gradlew.bat assembleDebug      # Windows
-```
-
-Needs JDK 17 and the Android SDK (compileSdk 35).
-
-**From GitHub, without installing anything**
-
-Every push builds a debug APK and attaches it to the workflow run. That job also fails
-the build if anyone ever adds the INTERNET permission, so the app's central claim is
-checked on every commit rather than trusted.
-
-To cut a signed release, add four repository secrets — `KEYSTORE_BASE64`,
-`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` — then push a tag:
-
-```bash
-keytool -genkey -v -keystore keystore.jks -keyalg RSA -keysize 4096 \
-  -validity 10000 -alias sealbox
-base64 -w0 keystore.jks    # paste into the KEYSTORE_BASE64 secret
-
-git tag v1.1.1
-git push origin v1.1.1
-```
-
-The release workflow builds, signs, publishes a GitHub Release with the APK attached,
-and deletes the keystore from the runner. **Keep `keystore.jks` off the repo** — losing
-it means you can never ship an update that installs over an existing copy.
-
 ---
 
 ## What is in here
