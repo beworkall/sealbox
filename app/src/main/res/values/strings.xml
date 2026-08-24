@@ -1,0 +1,14 @@
+<resources>
+    <!--
+      The launcher label. Neutral enough that nobody glances twice at it on a home
+      screen, plain enough that a stranger who installs it knows what it is. Change
+      this one line and the disguise_default below to rename the whole app.
+    -->
+    <string name="app_name">Sealbox</string>
+    <string name="disguise_default">Sealbox</string>
+    <string name="disguise_calc">Calculator</string>
+    <string name="disguise_notes">Notes</string>
+    <string name="disguise_clock">Clock</string>
+    <string name="disguise_sys">System Service</string>
+    <string name="disguise_battery">Battery Care</string>
+</resources>

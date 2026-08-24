@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg_default">#12161C</color>
+    <color name="ic_bg_calc">#2B2F36</color>
+    <color name="ic_bg_notes">#F5C542</color>
+    <color name="ic_bg_clock">#1B2A38</color>
+    <color name="ic_bg_sys">#3A4149</color>
+    <color name="ic_bg_battery">#1E7F4F</color>
+</resources>

@@ -1,0 +1,6 @@
+-keepattributes *Annotation*
+-keep class com.beworkall.medialocker.crypto.** { *; }
+-keep class androidx.media3.** { *; }
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
