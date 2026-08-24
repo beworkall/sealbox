@@ -15,7 +15,9 @@ reading `app/src/main/AndroidManifest.xml`.
 ---
 ## Download It Directly
 
+
 ## [⬇ Download the APK](https://github.com/beworkall/sealbox/releases/latest)
+
 
 ---
 
