@@ -22,10 +22,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: bash gradlew assembleDebug --no-daemon
 
       - name: Lint
-        run: ./gradlew lintDebug --no-daemon
+        run: bash gradlew lintDebug --no-daemon
 
       # Proves the central privacy claim on every single commit. If anyone ever adds
       # the INTERNET permission — deliberately or by pulling in a dependency that
