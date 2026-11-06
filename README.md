@@ -1,170 +1,168 @@
 <div align="center">
 
-# 🔒 Sealbox
+<img src="docs/icon.png" width="112" alt="Sealbox icon" />
 
-**An offline media vault for Android that cannot phone home — because it physically can't.**
+# Sealbox
 
-*Built by Ayyaz — [beworkall](https://github.com/beworkall)*
+**An offline vault for your photos, videos and files.<br>It can't send your data anywhere, because it has no internet permission at all.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![No Internet Permission](https://img.shields.io/badge/internet%20permission-NONE-brightgreen)](app/src/main/AndroidManifest.xml)
-[![Encryption](https://img.shields.io/badge/encryption-AES--256--GCM-5B8CFF)](THREAT_MODEL.md)
-[![Platform](https://img.shields.io/badge/platform-Android-3DDC84)](#)
+[![Download APK](https://img.shields.io/badge/download-APK-6FE3C4?logo=android&logoColor=white&labelColor=0B0D10)](https://github.com/beworkall/sealbox/releases/latest)
+[![Build](https://github.com/beworkall/sealbox/actions/workflows/build.yml/badge.svg)](https://github.com/beworkall/sealbox/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6FE3C4.svg?labelColor=0B0D10)](LICENSE)
+[![Internet permission](https://img.shields.io/badge/internet%20permission-NONE-2ECC71?labelColor=0B0D10)](app/src/main/AndroidManifest.xml)
+[![Encryption](https://img.shields.io/badge/encryption-AES--256--GCM-C8A15A?labelColor=0B0D10)](THREAT_MODEL.md)
+[![Android](https://img.shields.io/badge/Android-8%2B-0B0D10?logo=android)](#install)
 
-### [⬇️ Download the latest APK](https://github.com/beworkall/sealbox/releases/latest)
+<br>
+
+<img src="docs/vault.gif" width="270" alt="Unlocking the Sealbox vault with a PIN" />
+&nbsp;&nbsp;
+<img src="docs/disguise.gif" width="270" alt="Sealbox disguised as a calculator, opened with a long hold" />
+
+<sub>Unlock with PIN, pattern, password or fingerprint · Hide it as a working calculator</sub>
+
+### [Download the latest APK](https://github.com/beworkall/sealbox/releases/latest)
 
 </div>
 
 ---
 
-Photos, videos, documents, anything — encrypted with AES-256-GCM under a key the phone's
-secure element will not release, and stored where nothing else on the device can read them.
+## Why Sealbox
 
-**No internet permission. No ads. No accounts. No analytics.** The manifest has no
-`android.permission.INTERNET` line, which means the operating system itself blocks every
-network call this app could ever attempt. That is not a promise in a privacy policy — it is
-enforced by the kernel, and you can verify it in thirty seconds by reading
-[`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml).
+Most vault apps ask you to trust a privacy policy. Sealbox doesn't need you to.
+Its manifest has **no `INTERNET` permission**, so Android itself blocks every network call
+it could ever make. You can check that in 30 seconds in
+[`AndroidManifest.xml`](app/src/main/AndroidManifest.xml).
 
-## At a glance
+No ads. No accounts. No analytics. No cloud.
+
+## Features
 
 | | |
 |---|---|
-| 🔐 **Encryption** | AES-256-GCM, per-file keys, Android Keystore / StrongBox sealed |
-| 🎭 **Decoy vault** | A second password opens a genuinely empty vault — 24h lockout either way |
-| 🥸 **App disguise** | 6 bundled covers (Calculator, Notes, Clock, System Service, Battery Care) |
-| 🎬 **Encrypted playback** | Video/audio stream straight from the encrypted container — no plaintext temp file |
-| 🧯 **Tamper response** | Wrong-attempt lockouts, optional self-erase, refuses to run under a debugger |
-| 📡 **Network access** | None. Not "disabled" — not present in the manifest at all |
+| **AES-256-GCM encryption** | Every file gets its own key. The master key is sealed by the Android Keystore, in StrongBox where the phone has it. |
+| **Decoy vault** | A second password opens a vault that looks completely real and completely empty. |
+| **App disguise** | Show up on the home screen as Calculator, Notes, Clock, System Service or Battery Care. |
+| **Working cover screens** | The disguise really works: the calculator calculates. A 1.4-second hold on one spot opens the vault. |
+| **Encrypted playback** | Videos and music stream straight from the encrypted file. No unencrypted copy is ever written. |
+| **Hidden file traces** | Random file names, padded sizes and scrambled dates on disk. |
+| **Auto-lock** | Locks when you leave the app or after 40 seconds idle. Screenshots and screen recording are blocked. |
+| **Tamper protection** | Lockouts after wrong attempts, optional self-erase, and it refuses to unlock while a debugger is attached. |
 
 ## First run
 
-Choose a lock → create it → auto-open preference → fingerprint → panic PIN → decoy.
+Pick a lock, set it up, and you're in:
 
 | Lock | Rule |
 |---|---|
 | Pattern | at least 5 dots, drawn twice |
 | PIN | at least 6 digits |
 | Password | at least 8 characters with upper, lower, digit and symbol |
-| Fingerprint | optional, added on top of one of the above |
+| Fingerprint | optional, on top of one of the above |
 
-"Open on last character" skips the confirm button. It waits for a short pause in typing
-rather than firing on a fixed length, because storing how long your PIN is would be a free
-hint to anyone who dumps the config.
+Then choose a panic PIN, a decoy lock and a disguise if you want them. Setup makes you
+practise opening the disguise before you can turn it on, so you can never lock yourself out.
 
-## Decoy lock
+## Decoy vault
 
-A second secret **of the same kind as your real one** — a decoy pattern if you use a
-pattern, a decoy password if you use a password. Enter it instead of your real one and
-the vault opens — empty. It stays empty for 24 hours no matter who tries or how many
-times. Your real password ends the blackout immediately. Nothing on screen differs from
-a vault that genuinely has no files in it, including the add button, which still
-appears and still fails the way a corrupt file would.
+Your decoy is the same kind of lock as your real one (a decoy PIN for a PIN, a decoy pattern
+for a pattern). Enter it and the vault opens empty, and it stays empty for 24 hours no matter
+who tries. Your real lock ends that straight away. Nothing on screen gives it away. Even the
+add button still shows, and fails the way a broken file would.
+
+## Disguise and cover screens
+
+Pick a disguise and Sealbox changes its icon and name on your home screen. With the cover on,
+it opens as that app, and the app works: the calculator does maths, the clock keeps time.
+
+To get in, **hold one spot for 1.4 seconds**: the calculator display, the clock face, your
+chosen note, the version row, or the battery ring. That's long enough that it never triggers by
+accident, and the phone buzzes once when it opens.
+
+Android only lets an app use icons that are built into its own APK, so the disguises are a
+bundled set of look-alikes rather than copies of any real brand.
 
 ## Encryption
 
-- **Master key**: 256 random bits, generated on device, never derived from your password.
-- **Password key**: PBKDF2-HMAC-SHA512, 210,000 iterations, unique salt.
-- The master key is sealed by the password key, and that envelope is sealed **again** by
-  a non-exportable AES key in the Android Keystore — StrongBox where the hardware has it.
-  Copying the data off the phone gets you something that cannot be attacked offline at
-  all: the attacker needs your password *and* that specific chip.
-- Every file gets its own random key, encrypted with the master key.
-- File contents: chunked AES-256-GCM, 64 KB per chunk, unique IV per chunk, chunk index
-  bound in as associated data so chunks cannot be reordered or transplanted.
-- Wrong password fails as a GCM tag mismatch. There is no "is this correct" flag anywhere
-  to patch.
+- **Master key:** 256 random bits made on your phone, never derived from your password.
+- **Password key:** PBKDF2-HMAC-SHA512, 210,000 iterations, unique salt.
+- **Double seal:** the master key is wrapped by your password key, then wrapped again by a
+  non-exportable Android Keystore key. Copying the data off the phone is useless without
+  both your password *and* that phone's chip.
+- **Per-file keys:** every file has its own random key, encrypted with the master key.
+- **Chunked AES-256-GCM:** 64 KB chunks, a unique IV per chunk, and the chunk number bound in
+  so chunks can't be reordered or swapped.
+- **No password flag:** a wrong password simply fails the GCM check. There's nothing to patch.
 
-## What happens to a file when you lock it
+## When you lock a file
 
-Nothing recognisable survives. The on-disk name becomes 32 random hex characters with
-no extension, the size is padded by a random amount so it does not match the original,
-and the file's timestamp is rewritten to a random point in the past. The real name, type,
-size and date live inside the encrypted metadata blob. Dump the database without the key
-and you get a list of random ids.
+Nothing recognisable is left on disk. The file name becomes 32 random characters with no
+extension, the size is padded by a random amount, and the date is set to a random point in
+the past. The real name, type, size and date live inside encrypted metadata.
 
 ## Viewing
 
-Images decode in memory. **Video and audio play directly from the encrypted container** —
-`files/EncryptedDataSource.kt` feeds ExoPlayer one decrypted chunk at a time, and seeking
-works because the container is chunk-addressable. No temporary plaintext file is written
-for playback, ever.
+Images decode in memory. Videos and music play straight from the encrypted file, decrypted
+one chunk at a time, and seeking still works.
 
-Formats the vault cannot render get "Open with another app" or "Save a copy." Both create
-plaintext the vault no longer controls; the temporary copy is shredded the moment the
-vault locks. The UI says so plainly rather than pretending otherwise.
+For formats Sealbox can't show, you can **open with another app** or **save a copy**. Both
+create an unencrypted file outside the vault, and the app tells you so. Temporary copies are
+wiped the moment the vault locks.
 
-## Hiding the app
+## Locking
 
-Six bundled disguises — Sealbox, Calculator, Notes, Clock, System Service, Battery Care.
-Picking one swaps which launcher alias is enabled, changing the icon and name on the home
-screen.
+- Locks when you leave the app, including the recent apps screen.
+- Locks after 40 seconds without a touch (adjustable from 0 to 300).
+- Blocks screenshots, screen recording and the recent apps preview.
+- Wrong attempts get slower: 5 wrong costs a minute, 10 costs nearly an hour.
+- Optional self-erase after a set number of failures. It destroys the hardware key first, so
+  even an interrupted wipe leaves the data unreadable.
 
-**A real constraint worth knowing:** Android only lets an app present icons that are
-compiled into its own APK. Nothing can download an arbitrary icon at runtime and become
-it — that is a platform rule, not a limitation of this code. So the disguises are a
-bundled set of look-alikes rather than copies of any real company's artwork, which also
-keeps the app publishable. Add more by adding an `activity-alias` in the manifest, a
-mipmap, and an entry in `DisguiseManager.ALL`.
+## Know the limits
 
-## Cover screen
-
-With the cover on, the app opens as whatever it is disguised as — calculator, clock,
-notes, system service, or battery care. Each one does something real; a fake screen that
-does nothing fails the first test any curious person applies, which is to press a button.
-
-The way through is a **1.4 second hold** on one element per cover — the answer display,
-the clock face, your chosen note, the version row, the battery ring. That is nearly three
-times Android's normal long-press threshold, so the copy-text reflex never trips it, and
-a swipe across the element cancels it. The phone buzzes once when it opens.
-
-Setup walks through this and **makes you practise the gesture before the cover can be
-switched on**, because a cover you cannot open looks identical to one that is working.
-Settings → Under pressure → Show tutorial replays it whenever you change disguise.
-
-## Locking behaviour
-
-- Locks when the app leaves the screen, including the recents switcher.
-- Locks after 40 seconds without a touch (adjustable, 0–300).
-- `FLAG_SECURE` blocks screenshots, screen recording, and the recents thumbnail.
-- Wrong attempts escalate: 5 wrong costs a minute, 10 costs the better part of an hour.
-- Optional self-erase after N failures, which destroys the hardware key first so an
-  interrupted wipe still leaves mathematically dead data.
-- Refuses to unlock at all while a debugger is attached.
-
-## ⚠️ Please read THREAT_MODEL.md
-
-It says what this app does **not** protect against. A vault that oversells itself is
-worse than no vault, because people take risks based on what they think they have.
+Read [**THREAT_MODEL.md**](THREAT_MODEL.md). It covers what Sealbox does **not** protect
+against. Knowing the limits keeps you safer than trusting a vault blindly.
 
 ## Install
 
-Go to [**Releases**](https://github.com/beworkall/sealbox/releases/latest), download the
-APK, and install it — Android may ask you to allow installs from this source once, which
-is normal for any app outside the Play Store.
+1. Download the APK from [**Releases**](https://github.com/beworkall/sealbox/releases/latest).
+2. Open it. Android may ask once to allow installs from this source, which is normal for apps outside the Play Store.
+3. Pick your lock and you're done.
+
+## Build it yourself
+
+Every push builds an APK with GitHub Actions. To build locally you need JDK 17:
+
+```bash
+git clone https://github.com/beworkall/sealbox
+cd sealbox
+./gradlew assembleDebug
+```
 
 ## Project layout
 
 ```
 app/src/main/java/com/beworkall/medialocker/
-├── crypto/          key derivation, keystore wrapping, container format, shredding
-├── data/            Room entities, DAO, encrypted config store
-├── files/           import/export, thumbnails, ExoPlayer encrypted source
-├── security/        session and key lifetime, lock guard, tamper checks, disguises
-├── ui/              screens, components, theme
-└── vm/              view models
+├── crypto/      key derivation, keystore wrapping, container format, shredding
+├── data/        Room database, encrypted config store
+├── files/       import/export, thumbnails, encrypted video source
+├── security/    session, lock guard, tamper checks, disguises
+├── ui/          screens, components, theme
+└── vm/          view models
 ```
 
-Start with `crypto/StreamCipher.kt` and `security/Session.kt` — everything else is
-plumbing around those two.
+Start with `crypto/StreamCipher.kt` and `security/Session.kt`. Everything else builds on those two.
+
+## Security
+
+Found a problem? See [SECURITY.md](SECURITY.md) for how to report it privately.
 
 ## License
 
-MIT. If you would rather forks stayed open, swap in GPL-3.0 before publishing — for a
-privacy tool there is a decent argument for it.
+[MIT](LICENSE)
 
 ---
 
 <div align="center">
-<sub>No telemetry. No tracking. No exceptions. Star it if you trust it with your files 🔒</sub>
+<sub>Built by <b>BEwork</b> · No telemetry. No tracking. No exceptions.</sub>
 </div>
